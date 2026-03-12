@@ -1,0 +1,41 @@
+{
+  "name": "GTEx RNA-seq Bioinformatics",
+
+  // Build from the local Dockerfile which extends broadinstitute/gtex_rnaseq
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+
+  // Mount the workspace so your code and data persist
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+
+  // Forward no ports by default; add ports here if running a Jupyter or web server
+  "forwardPorts": [],
+
+  // VS Code extensions useful for bioinformatics development
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "redhat.vscode-yaml",
+        "eamodio.gitlens",
+        "mechatroner.rainbow-csv"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  // Run as root to match the Broad's image defaults; adjust if your image uses a non-root user
+  "remoteUser": "root",
+
+  // Lifecycle hooks
+  "postCreateCommand": "echo 'GTEx RNA-seq environment ready. Run /bin/bash to start.' && ls /workspace"
+}

@@ -1,0 +1,17 @@
+# Data and results – these are large binary files that should not be committed
+data/
+results/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/settings.json
+*.swp
+*.swo
+
+# Secrets – never commit tokens or keys
+.env
+*.pem
+*.key
