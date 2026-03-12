@@ -1,0 +1,63 @@
+version: "3.9"
+
+# ============================================================
+# GTEx RNA-seq bioinformatics environment
+# Usage (local Mac):
+#   docker compose up -d
+#   docker compose exec gtex_rnaseq bash
+#   docker compose down
+# ============================================================
+
+services:
+  gtex_rnaseq:
+    # Switch between local build and pre-built GHCR image by commenting/uncommenting:
+
+    # Option A – build locally from the Dockerfile in this repo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Option B – pull the pre-built image from GitHub Container Registry:
+    # image: ghcr.io/<YOUR_GITHUB_USERNAME>/bioinfo-docker-one:latest
+
+    container_name: gtex_rnaseq
+
+    # Keep the container running for interactive use
+    stdin_open: true
+    tty: true
+
+    # Mount local directories into the container
+    volumes:
+      # Your analysis scripts
+      - ./scripts:/workspace/scripts
+
+      # Local data directory – put raw FASTQ/BAM files here
+      - ./data:/workspace/data
+
+      # Results written inside the container appear here on the host
+      - ./results:/workspace/results
+
+      # Optional: mount a reference genome directory from your Mac
+      # - /Volumes/MyReferences:/workspace/references
+
+    working_dir: /workspace
+
+    environment:
+      # Increase Java heap for tools like GATK/Picard if needed
+      - _JAVA_OPTIONS=-Xmx8g
+      # Set locale for Python/R tools
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+
+    # Uncomment to expose Jupyter or other services
+    # ports:
+    #   - "8888:8888"
+
+    # Resource limits (adjust for your Mac's RAM/CPU)
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 16G
+        reservations:
+          memory: 4G
