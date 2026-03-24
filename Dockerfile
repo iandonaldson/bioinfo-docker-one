@@ -14,7 +14,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tree \
     procps \
     ca-certificates \
+    g++ \
+    make \
     && rm -rf /var/lib/apt/lists/*
+
+# Install gffread (built from source; gclib is fetched automatically by the Makefile)
+RUN git clone https://github.com/gpertea/gffread /opt/gffread \
+    && cd /opt/gffread \
+    && make release \
+    && ln -s /opt/gffread/gffread /usr/local/bin/gffread
 
 # Create a working directory for analysis
 WORKDIR /workspace
